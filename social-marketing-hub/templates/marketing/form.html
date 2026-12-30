@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block heading %}{{ heading }}{% endblock %}
+{% block content %}<div class="card stat p-4" style="max-width:760px"><form method="post">{% csrf_token %}
+{{ form.as_p }}<div class="d-flex gap-2"><button class="btn btn-primary">Save</button><a class="btn btn-outline-secondary" href="javascript:history.back()">Cancel</a></div>
+</form></div>{% endblock %}

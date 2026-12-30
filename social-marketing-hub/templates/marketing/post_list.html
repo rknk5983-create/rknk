@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block heading %}Content calendar{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between mb-3"><form method="get"><select name="status" class="form-select" onchange="this.form.submit()"><option value="">All statuses</option>{% for value,label in "draft,scheduled,published,failed"|make_list %}{% endfor %}
+<option value="draft" {% if selected_status == "draft" %}selected{% endif %}>Draft</option><option value="scheduled" {% if selected_status == "scheduled" %}selected{% endif %}>Scheduled</option><option value="published" {% if selected_status == "published" %}selected{% endif %}>Published</option><option value="failed" {% if selected_status == "failed" %}selected{% endif %}>Failed</option></select></form>
+<a class="btn btn-primary" href="{% url 'post_create' %}">+ Create post</a></div>
+<div class="card stat"><div class="table-responsive"><table class="table mb-0 align-middle"><thead><tr><th>Post</th><th>Channel</th><th>Campaign</th><th>Status</th><th>Scheduled for</th><th></th></tr></thead><tbody>
+{% for p in posts %}<tr><td><strong>{{ p.title }}</strong><div class="small text-secondary">{{ p.caption|truncatechars:70 }}</div></td><td>{{ p.channel.get_platform_display }}</td><td>{{ p.campaign|default:"—" }}</td><td>{{ p.get_status_display }}</td><td>{{ p.scheduled_for|default:"—" }}</td><td><a href="{% url 'post_edit' p.pk %}">Edit</a> <form method="post" action="{% url 'post_delete' p.pk %}" class="d-inline">{% csrf_token %}<button class="btn btn-link btn-sm text-danger" onclick="return confirm('Delete this post?')">Delete</button></form></td></tr>
+{% empty %}<tr><td colspan="6" class="text-center p-4 text-secondary">No posts found.</td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

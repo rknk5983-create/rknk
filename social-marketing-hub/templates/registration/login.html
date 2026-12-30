@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Sign in · Marketing Hub{% endblock %}
+{% block public_content %}
+<div class="container py-5" style="max-width:460px"><div class="card border-0 shadow-sm p-4 mt-5">
+<h2 class="mb-1">Social Marketing Hub</h2><p class="text-secondary">Sign in to manage your content.</p>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button class="btn btn-primary w-100">Sign in</button></form>
+</div></div>
+{% endblock %}
